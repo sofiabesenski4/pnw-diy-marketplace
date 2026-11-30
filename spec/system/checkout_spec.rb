@@ -644,6 +644,10 @@ RSpec.describe 'Checkout', :js, type: :system do
       click_button "Save and Continue"
       check 'Agree to Terms of Service'
       click_button "Place Order"
+
+      # The thank you message shows once, on the page Place Order redirects to.
+      # Wait for that page so a later visit cannot land before it.
+      expect(page).to have_content(I18n.t('spree.order_processed_successfully'))
     end
 
     it "displays a thank you message" do
