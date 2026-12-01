@@ -1,5 +1,5 @@
 module ApplicationHelper
-  PRIVACY_POLICY_URL = 'https://www.termsfeed.com/live/671ee52e-bb87-4bab-b411-389b22ed0555'
+  PRIVACY_POLICY_URL = 'https://www.termsfeed.com/live/671ee52e-bb87-4bab-b411-389b22ed0555'.freeze
 
   def privacy_policy_url
     PRIVACY_POLICY_URL

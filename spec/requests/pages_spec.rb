@@ -14,7 +14,7 @@ RSpec.describe 'Terms and conditions page', type: :request do
       page = Nokogiri::HTML(response.body)
       expect(page.at_css('title').text).to include('Terms and Conditions')
       expect(page.at_css('h1').text).to eq('Terms and Conditions')
-      expect(page.css('h2[id]').map { |h| h['id'] }).to include('services', 'purchases', 'contact')
+      expect(page.css('h2[id]').pluck('id')).to include('services', 'purchases', 'contact')
     end
   end
 
