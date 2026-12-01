@@ -24,4 +24,15 @@ RSpec.describe 'Terms and conditions page', type: :request do
     footer = Nokogiri::HTML(response.body).at_css('footer')
     expect(footer.at_css("a[href='#{terms_path}']").text).to eq('Terms and Conditions')
   end
+
+  it 'links to the hosted privacy policy from the footer and the terms' do
+    get terms_path
+
+    page = Nokogiri::HTML(response.body)
+    privacy_url = ApplicationHelper::PRIVACY_POLICY_URL
+    aggregate_failures do
+      expect(page.at_css("footer a[href='#{privacy_url}']").text).to eq('Privacy Policy')
+      expect(page.at_css("#ppno + p a[href='#{privacy_url}']").text).to eq('Privacy Policy')
+    end
+  end
 end
