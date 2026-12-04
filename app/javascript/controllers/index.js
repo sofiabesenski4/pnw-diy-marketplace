@@ -10,9 +10,6 @@ application.register("cart-page", CartPageController)
 import CheckoutPaymentController from "./checkout_payment_controller"
 application.register("checkout-payment", CheckoutPaymentController)
 
-import DrawerController from "./drawer_controller"
-application.register("drawer", DrawerController)
-
 import HelloController from "./hello_controller"
 application.register("hello", HelloController)
 
