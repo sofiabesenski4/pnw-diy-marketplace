@@ -16,6 +16,21 @@ module RetryDetachedNodes
 end
 Capybara::Selenium::Driver.prepend(RetryDetachedNodes)
 
+# Chrome 158 rejects "*" as an origin, which Capybara sends to clear browser
+# data between examples. Clear every cookie and the test server's own storage.
+module ClearChromeDataWithoutWildcard
+  private
+
+  def execute_cdp(cmd, params = {})
+    return super unless cmd == 'Storage.clearDataForOrigin' && params[:origin] == '*'
+
+    super('Network.clearBrowserCookies')
+    origin = Capybara.current_session.server&.base_url
+    super(cmd, params.merge(origin: origin)) if origin
+  end
+end
+Capybara::Selenium::Driver::ChromeDriver.prepend(ClearChromeDataWithoutWildcard)
+
 RSpec.configure do |config|
   config.before(:each, type: :system) do
     driven_by((ENV['CAPYBARA_DRIVER'] || :rack_test).to_sym)
