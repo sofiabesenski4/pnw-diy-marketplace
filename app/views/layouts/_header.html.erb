@@ -1,3 +1,4 @@
+<% show_search = !current_page?(main_app.root_path) %>
 <header class="wrapper grid-container w-full pt-7 pb-4">
   <div class="col-span-full flex items-center justify-between gap-x-2 min-h-[56px] lg:gap-x-8">
     <div class="flex items-center gap-x-4 xl:gap-x-8 w-full justify-start">
@@ -18,9 +19,11 @@
         <% end %>
       </nav>
     </div>
-    <%= render 'layouts/top_bar', taxons: taxons, taxon: taxon %>
+    <%= render 'layouts/top_bar', taxons: taxons, taxon: taxon, show_search: show_search %>
   </div>
-  <div class="col-span-full mt-3 lg:hidden">
-    <%= render 'shared/search/search_bar', taxons: taxons, taxon: taxon, :locals => { search_input_id: 'mobile-search-input-area', results_list_id: 'autocomplete-results-mobile' } %>
-  </div>
+  <% if show_search %>
+    <div class="col-span-full mt-3 lg:hidden">
+      <%= render 'shared/search/search_bar', taxons: taxons, taxon: taxon, :locals => { search_input_id: 'mobile-search-input-area', results_list_id: 'autocomplete-results-mobile' } %>
+    </div>
+  <% end %>
 </header>

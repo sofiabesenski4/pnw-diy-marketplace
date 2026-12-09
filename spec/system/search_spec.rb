@@ -7,7 +7,7 @@ RSpec.describe 'searching products', :js, type: :system do
 
   before do
     setup_custom_products
-    visit root_path
+    visit products_path
   end
 
   it 'shows a blank slate for empty searches' do
