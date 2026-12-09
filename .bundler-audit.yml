@@ -1,0 +1,11 @@
+---
+ignore:
+  # view_component slot state leaking across reused instances.
+  # solidus_admin 0.5.0 pins view_component ~> 3.9, so the 4.14 fix cannot be installed.
+  # Our components are built fresh on every render. Remove once solidus_admin allows 4.x.
+  - GHSA-8qw7-6phv-7q6p
+  # image_processing code and command execution through operation names and MiniMagick options.
+  # Solidus 4.8 pins image_processing ~> 1.10, so the 2.0.3 fix cannot be installed.
+  # Our image variants use fixed styles from app code, and Rails signs variant URLs. Remove once Solidus allows 2.x.
+  - GHSA-jm85-wxjw-3vv5
+  - GHSA-v99p-m5vm-fqqc

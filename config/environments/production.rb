@@ -29,11 +29,16 @@ Rails.application.configure do
   # https://sass-lang.com/dart-sass/
   config.assets.css_compressor = nil
 
+  # We need this for heroku:
+  # https://devcenter.heroku.com/articles/rails-asset-pipeline#compile-set-to-true-in-production
+  # config.assets.compile = false
+  
   # Store uploaded files on the local file system (see config/storage.yml for options).
-  config.active_storage.service = :local
+  config.active_storage.service = :amazon
 
   # Assume all access to the app is happening through a SSL-terminating reverse proxy.
-  config.assume_ssl = true
+  # Left off: our host's router sets X-Forwarded-Proto, and assuming SSL stops force_ssl from redirecting http.
+  # config.assume_ssl = true
 
   # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
   config.force_ssl = true
@@ -67,14 +72,18 @@ Rails.application.configure do
   # Set host to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: "example.com" }
 
-  # Specify outgoing SMTP server. Remember to add smtp/* credentials via rails credentials:edit.
-  # config.action_mailer.smtp_settings = {
-  #   user_name: Rails.application.credentials.dig(:smtp, :user_name),
-  #   password: Rails.application.credentials.dig(:smtp, :password),
-  #   address: "smtp.example.com",
-  #   port: 587,
-  #   authentication: :plain
-  # }
+  # Transactional email (order confirmations, password resets) goes out through the
+  # Namecheap PrivateEmail mailbox for pnwdiy.store. Add the mailbox login via
+  # rails credentials:edit as smtp:user_name (the full address) and smtp:password.
+  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.smtp_settings = {
+    user_name: Rails.application.credentials.dig(:smtp, :user_name),
+    password: Rails.application.credentials.dig(:smtp, :password),
+    address: "mail.privateemail.com",
+    port: 587,
+    authentication: :login,
+    enable_starttls_auto: true
+  }
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
   # the I18n.default_locale when a translation cannot be found).
