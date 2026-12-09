@@ -1,13 +1,15 @@
 source "https://rubygems.org"
 
+ruby file: ".ruby-version"
+
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 8.0.4"
+gem "rails", "~> 8.1.0"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use postgresql as the database for Active Record
 gem "pg", "~> 1.1"
 # Use the Puma web server [https://github.com/puma/puma]
-gem "puma", ">= 5.0"
+gem "puma", "~> 8.0.4"
 # Bundle and transpile JavaScript [https://github.com/rails/jsbundling-rails]
 gem "jsbundling-rails"
 # Hotwire's SPA-like page accelerator [https://turbo.hotwired.dev]
@@ -16,6 +18,9 @@ gem "turbo-rails"
 gem "stimulus-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
+
+# Used for assets
+gem "aws-sdk-s3", require: false
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
@@ -42,7 +47,7 @@ group :development do
   gem "web-console"
 end
 
-gem "solidus", "~> 4.6"
+gem "solidus", "~> 4.8"
 
 gem "solidus_auth_devise", "~> 2.5"
 gem "responders"
@@ -67,7 +72,21 @@ group :development, :test do
   gem "rubocop", "~> 1.0"
   gem "rubocop-performance", "~> 1.5"
   gem "rubocop-rails", "~> 2.3"
-  gem "rubocop-rspec", "~> 2.0"
+  gem "rubocop-rspec", "~> 3.0"
+  gem "rubocop-rspec_rails", "~> 2.31"
+  # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
+  gem "brakeman", require: false
+  # Audit gems for known vulnerabilities [https://github.com/rubysec/bundler-audit]
+  gem "bundler-audit", require: false
 end
 
 gem "solidus_admin", ">= 0.2"
+
+gem "solidus_stripe", "~> 5.0"
+
+# Ruby 4.0 no longer bundles benchmark, and mini_magick still requires it.
+gem "benchmark"
+
+gem "sentry-ruby", "~> 7.3"
+
+gem "sentry-rails", "~> 7.3"
