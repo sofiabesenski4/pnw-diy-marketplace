@@ -86,10 +86,10 @@ RSpec.describe 'Visiting Products', type: :system do
 
     it 'has correct schema.org/Offer attributes' do
       expect(page).to have_css("#product_#{product.id} [itemprop='price'][content='19.99']")
-      expect(page).to have_css("#product_#{product.id} [itemprop='priceCurrency'][content='USD']")
+      expect(page).to have_css("#product_#{product.id} [itemprop='priceCurrency'][content='CAD']")
       click_link product.name
       expect(page).to have_css("[itemprop='price'][content='19.99']")
-      expect(page).to have_css("[itemprop='priceCurrency'][content='USD']")
+      expect(page).to have_css("[itemprop='priceCurrency'][content='CAD']")
     end
   end
 
@@ -169,6 +169,36 @@ RSpec.describe 'Visiting Products', type: :system do
     end
   end
 
+  context 'arriving from a variant card', js: true do
+    let(:color) { create(:option_type, name: "color", presentation: "Color") }
+    let(:green) { create(:option_value, option_type: color, name: "green", presentation: "Green") }
+    let(:blue) { create(:option_value, option_type: color, name: "blue", presentation: "Blue") }
+    let(:hat) { create(:product, name: "Wool hat", option_types: [color]) }
+    let(:blue_hat) { create(:variant, product: hat, option_values: [blue], price: 25) }
+
+    # The green hat is created first, so it is the default selection.
+    before { create(:variant, product: hat, option_values: [green], price: 20) }
+
+    it 'keeps the clicked variant selected after the page scripts run' do
+      visit product_path(hat, variant_id: blue_hat.id)
+
+      expect(page).to have_css("#selected-color", text: /blue/i)
+      expect(page).to have_css("#product-price", text: "25.00")
+      expect(page).to have_css("#cta_price", text: "25.00")
+      expect(find("input[name='variant_id'][value='#{blue_hat.id}']", visible: :all)).to be_checked
+    end
+
+    it 'updates the add to cart price when another variant is picked' do
+      blue_radio = "input[name='color'][value='#{blue_hat.option_values.first.id}']"
+      visit product_path(hat)
+      expect(page).to have_css("#cta_price", text: "20.00")
+
+      find(blue_radio, visible: :all).find(:xpath, "..").click
+
+      expect(page).to have_css("#cta_price", text: "25.00")
+    end
+  end
+
   context 'a product with variants, images only for the variants' do
     let(:product) do
       Spree::Product.find_by(name: 'Solidus hoodie')
@@ -212,14 +242,14 @@ RSpec.describe 'Visiting Products', type: :system do
   end
 
   it 'lists products without a price' do
-    stub_spree_preferences(currency: 'CAD')
+    stub_spree_preferences(currency: 'USD')
     stub_spree_preferences(show_products_without_price: true)
     visit products_path
     expect(page).to have_content("Solidus hoodie")
   end
 
   it "does not allow to put a product without a current price in the cart" do
-    stub_spree_preferences(currency: 'CAD')
+    stub_spree_preferences(currency: 'USD')
     stub_spree_preferences(show_products_without_price: true)
     click_link "Solidus hoodie"
     expect(page).to have_content 'This product is not available in the selected currency'

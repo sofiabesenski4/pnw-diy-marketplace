@@ -28,4 +28,18 @@ RSpec.describe 'Checkout view rendering', type: :request, with_signed_in_user: t
       end
     end
   end
+
+  context "when order is in confirm" do
+    before do
+      order = Spree::TestingSupport::OrderWalkthrough.up_to(:payment)
+      order.update(user: user)
+    end
+
+    it "links to the terms and conditions" do
+      get checkout_state_path(:confirm)
+      html = Nokogiri::HTML(response.body)
+      link = html.at_css(".terms_and_conditions a[href='#{terms_path}']")
+      expect(link&.text).to eq("Terms and Conditions")
+    end
+  end
 end

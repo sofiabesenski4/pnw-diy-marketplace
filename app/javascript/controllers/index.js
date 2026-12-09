@@ -10,9 +10,6 @@ application.register("cart-page", CartPageController)
 import CheckoutPaymentController from "./checkout_payment_controller"
 application.register("checkout-payment", CheckoutPaymentController)
 
-import DrawerController from "./drawer_controller"
-application.register("drawer", DrawerController)
-
 import HelloController from "./hello_controller"
 application.register("hello", HelloController)
 
@@ -21,6 +18,12 @@ application.register("locale-selector", LocaleSelectorController)
 
 import SearchController from "./search_controller"
 application.register("search", SearchController)
+
+import SolidusStripeConfirmController from "./solidus_stripe_confirm_controller"
+application.register("solidus-stripe-confirm", SolidusStripeConfirmController)
+
+import SolidusStripePaymentController from "./solidus_stripe_payment_controller"
+application.register("solidus-stripe-payment", SolidusStripePaymentController)
 
 import ThemeSwitcherController from "./theme_switcher_controller"
 application.register("theme-switcher", ThemeSwitcherController)
