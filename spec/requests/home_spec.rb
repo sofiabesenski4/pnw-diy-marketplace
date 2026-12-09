@@ -12,6 +12,20 @@ RSpec.describe 'Home layout', type: :request, with_signed_in_user: true do
     end
   end
 
+  context "search bar" do
+    it "is hidden on the homepage" do
+      get root_path
+
+      expect(Nokogiri::HTML(response.body).css('input[name="keywords"]')).to be_empty
+    end
+
+    it "is still shown on other pages" do
+      get products_path
+
+      expect(Nokogiri::HTML(response.body).css('input[name="keywords"]').size).to eq(2)
+    end
+  end
+
   context "variant cards" do
     let(:color) { create(:option_type, name: "color", presentation: "Color") }
     let(:green) { create(:option_value, option_type: color, presentation: "Green") }

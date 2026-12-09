@@ -7,12 +7,12 @@ RSpec.describe 'searching products', :js, type: :system do
 
   before do
     setup_custom_products
-    visit root_path
+    visit products_path
   end
 
   it 'shows a blank slate for empty searches' do
     fill_search_input_with 'this-product-does-not-exist'
-    click_button 'Search'
+    find('.search-bar__button').click
 
     expect(page).to have_content('No results')
   end
