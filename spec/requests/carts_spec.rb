@@ -74,6 +74,23 @@ RSpec.describe 'Cart', type: :request do
     end
   end
 
+  context "when changing the variant of an existing line item", with_guest_session: true do
+    let(:order) { create(:order_with_line_items, user: nil, store: store) }
+    let(:line_item) { order.line_items.first }
+    let(:pricier_variant) { create(:variant, price: line_item.price + 100) }
+
+    it "keeps the original variant and price" do
+      expect do
+        patch cart_path, params: {
+          order: { line_items_attributes: { "0" => { id: line_item.id, variant_id: pricier_variant.id, quantity: 2 } } }
+        }
+      end.not_to(change { line_item.reload.variant_id })
+
+      expect(line_item.quantity).to eq 2
+      expect(line_item.price).not_to eq pricier_variant.price
+    end
+  end
+
   context "when line items quantity is 0", with_guest_session: true do
     let(:order) { create(:order_with_line_items, user: nil, store: store) }
     let(:line_item) { order.line_items.first }
