@@ -60,5 +60,7 @@ end
 # route globbing for pretty nested taxon and product paths
 get '/t/*id', to: 'taxons#show', as: :nested_taxons
 
+get '/terms', to: 'pages#terms', as: :terms
+
 get '/unauthorized', to: 'home#unauthorized', as: :unauthorized
 get '/cart_link', to: 'store#cart_link', as: :cart_link
