@@ -72,7 +72,7 @@ group :development, :test do
   gem "rubocop", "~> 1.0"
   gem "rubocop-performance", "~> 1.5"
   gem "rubocop-rails", "~> 2.34"
-  gem "rubocop-rspec", "~> 3.0"
+  gem "rubocop-rspec", "~> 3.11"
   gem "rubocop-rspec_rails", "~> 2.31"
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem "brakeman", require: false
